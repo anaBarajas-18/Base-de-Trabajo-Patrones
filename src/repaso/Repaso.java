@@ -1,32 +1,52 @@
 package repaso;
 
 import processing.core.PApplet;
-import models.Borde;
+import models.*;
 
 public class Repaso extends PApplet {
 
-    private Borde borde;
+    private Robot miRobot;
 
     public static void main(String[] args) {
-        PApplet.main(Repaso.class);
+        PApplet.main("repaso.Repaso");
     }
 
     @Override
     public void settings() {
-        size(Config.ANCHO, Config.ALTO);
+        size(600, 600);
     }
 
     @Override
     public void setup() {
-        background(Config.COLOR_FONDO);
-        borde = new Borde(6, 0);
+
+        rectMode(CENTER);
+        ellipseMode(CENTER);
+
+        // Instanciar el objeto Robot
+        miRobot = new Robot(
+                new Posicion(300, 300),   // posición inicial
+                new Borde(2, color(0)),   // borde
+                color(100, 150, 255),     // color inicial
+                3                         // velocidad
+        );
     }
 
     @Override
     public void draw() {
-        stroke(borde.getColor());
-        strokeWeight(borde.getAncho());
-        fill(150);
-        rect(100, 100, 200, 200);
+
+        background(220);
+
+        // Movimiento
+        miRobot.mover(this);
+
+        // Modificación de atributos desde draw()
+        miRobot.setColor(color(
+                (int) random(255),
+                (int) random(255),
+                (int) random(255)
+        ));
+
+        // Dibujar objeto
+        miRobot.dibujar(this);
     }
 }
